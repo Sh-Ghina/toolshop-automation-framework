@@ -1,0 +1,19 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest
+.pytest_cache/
+
+# Reports and logs
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Environment variables
+.env
