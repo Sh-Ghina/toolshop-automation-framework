@@ -1,7 +1,7 @@
-
 from core.driver_factory import DriverFactory
 
-driver = DriverFactory.create_driver(headless=True)
+
+driver = DriverFactory.create_driver(headless=False)
 
 try:
     driver.get("https://practicesoftwaretesting.com")

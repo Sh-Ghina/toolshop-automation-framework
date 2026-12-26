@@ -1,19 +1,17 @@
 
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
+from config.browser_config import get_chrome_options
 
 
 class DriverFactory:
+    """
+    Responsible for creating Chrome WebDriver instances.
+    """
 
     @staticmethod
     def create_driver(headless=False):
 
-        options = Options()
-
-        if headless:
-            options.add_argument("--headless=new")
-        else:
-            options.add_argument("--start-maximized")
+        options = get_chrome_options(headless)
 
         driver = webdriver.Chrome(options=options)
 
