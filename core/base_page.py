@@ -3,6 +3,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import StaleElementReferenceException
+from core.logger import get_logger
 
 class BasePage:
     """
@@ -13,9 +14,11 @@ class BasePage:
     def __init__(self, driver, timeout=10):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
+        self.logger = get_logger()
 
     def open(self, url):
         """Navigate to a specific URL."""
+        self.logger.info(f"Opening URL: {url}")
         self.driver.get(url)
 
     
@@ -47,6 +50,9 @@ class BasePage:
 
     def click(self, locator):
         """Wait for an element and click it with retry."""
+
+        self.logger.info(f"Clicking element: {locator}")
+
         return self._retry_on_stale(
             locator,
             EC.element_to_be_clickable,
@@ -56,6 +62,11 @@ class BasePage:
 
     def type(self, locator, text, clear=True):
         """Type text into an input field with retry."""
+
+        self.logger.info(
+            f"Typing into element: {locator} "
+            f"(characters: {len(text)})"
+        )
 
         def enter_text(element):
             if clear:

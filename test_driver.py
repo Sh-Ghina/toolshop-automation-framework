@@ -1,11 +1,7 @@
 
 from core.driver_factory import DriverFactory
 
-
-driver = DriverFactory.create_driver(
-    browser="chrome",
-    headless=False
-)
+driver = DriverFactory.create_driver(headless=True)
 
 try:
     driver.get("https://practicesoftwaretesting.com")
