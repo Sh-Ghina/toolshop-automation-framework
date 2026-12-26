@@ -126,3 +126,10 @@ class HomePage(BasePage):
 
     def get_products_count(self):
         return len(self.get_product_names())
+    
+    def open_first_product(self):
+        self.wait.until(
+            lambda driver: len(self.find_elements(self.PRODUCT_NAMES)) > 0
+        )
+
+        self.click(self.PRODUCT_NAMES)

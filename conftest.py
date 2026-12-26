@@ -7,7 +7,7 @@ import pytest
 from core.driver_factory import DriverFactory
 from pages.login_page import LoginPage
 from pages.home_page import HomePage
-
+from pages.product_details_page import ProductDetailsPage
 
 BASE_URL = "https://practicesoftwaretesting.com"
 
@@ -54,3 +54,9 @@ def home_page(driver):
     page = HomePage(driver)
     page.open_home()
     return page
+
+@pytest.fixture
+def product_details_page(driver, home_page):
+    home_page.open_first_product()
+
+    return ProductDetailsPage(driver)
