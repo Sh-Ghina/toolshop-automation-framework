@@ -6,6 +6,7 @@ import pytest
 
 from core.driver_factory import DriverFactory
 from pages.login_page import LoginPage
+from pages.home_page import HomePage
 
 
 BASE_URL = "https://practicesoftwaretesting.com"
@@ -46,3 +47,10 @@ def logged_in_user(login_page, test_data):
     assert not login_page.is_error_message_visible()
 
     return login_page
+
+
+@pytest.fixture
+def home_page(driver):
+    page = HomePage(driver)
+    page.open_home()
+    return page

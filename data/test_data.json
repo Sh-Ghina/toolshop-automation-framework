@@ -1,12 +1,12 @@
 
 {
     "valid_user": {
-        "email": "customer@practicesoftwaretesting.com",
-        "password": "welcome01"
+        "email": "shghina89@gmail.com",
+        "password": "A123456789@farah"
     },
     "invalid_password_user": {
         "email": "customer@practicesoftwaretesting.com",
-        "password": "wrong-password"
+        "password": "welcome01"
     },
     "unknown_user": {
         "email": "unknown@example.com",
