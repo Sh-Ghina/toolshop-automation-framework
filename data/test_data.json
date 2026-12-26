@@ -1,0 +1,15 @@
+
+{
+    "valid_user": {
+        "email": "customer@practicesoftwaretesting.com",
+        "password": "welcome01"
+    },
+    "invalid_password_user": {
+        "email": "customer@practicesoftwaretesting.com",
+        "password": "wrong-password"
+    },
+    "unknown_user": {
+        "email": "unknown@example.com",
+        "password": "welcome01"
+    }
+}
