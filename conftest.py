@@ -12,6 +12,29 @@ from pages.cart_page import CartPage
 
 BASE_URL = "https://practicesoftwaretesting.com"
 
+def pytest_addoption(parser):
+    parser.addoption(
+        "--browser",
+        action="store",
+        default="chrome",
+        choices=["chrome", "firefox"],
+        help="Browser to run tests: chrome or firefox",
+    )
+
+    parser.addoption(
+        "--headless",
+        action="store_true",
+        default=False,
+        help="Run browser in headless mode",
+    )
+
+
+def pytest_configure(config):
+    from pathlib import Path
+
+    Path("reports").mkdir(exist_ok=True)
+    Path("logs").mkdir(exist_ok=True)
+
 TEST_FILE_ORDER = {
     "test_first_run.py": 0,
     "test_login.py": 1,
@@ -45,8 +68,14 @@ def test_data():
 
 
 @pytest.fixture
-def driver():
-    browser = DriverFactory.create_driver(headless=False)
+def driver(request):
+    browser_name = request.config.getoption("--browser")
+    headless = request.config.getoption("--headless")
+
+    browser = DriverFactory.create_driver(
+        browser=browser_name,
+        headless=headless,
+    )
 
     yield browser
 
