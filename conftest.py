@@ -1,9 +1,14 @@
 
 import json
+import os
 from pathlib import Path
+import re
+from uuid import uuid4
 
 import pytest
+from pytest_html import extras
 
+from core.logger import close_logger, get_logger
 from core.driver_factory import DriverFactory
 from pages.login_page import LoginPage
 from pages.home_page import HomePage
@@ -30,10 +35,44 @@ def pytest_addoption(parser):
 
 
 def pytest_configure(config):
-    from pathlib import Path
+    project_root = Path(config.rootpath)
+    (project_root / "reports" / "screenshots").mkdir(parents=True, exist_ok=True)
+    (project_root / "logs").mkdir(parents=True, exist_ok=True)
+    get_logger().info("pytest process initialized")
 
-    Path("reports").mkdir(exist_ok=True)
-    Path("logs").mkdir(exist_ok=True)
+
+def pytest_unconfigure(config):
+    close_logger()
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+
+    if not report.failed or report.when not in {"setup", "call"}:
+        return
+
+    driver = item.funcargs.get("driver")
+    if driver is None:
+        return
+
+    worker_id = os.environ.get("PYTEST_XDIST_WORKER", "main")
+    test_name = re.sub(r"[^A-Za-z0-9_.-]+", "_", item.nodeid).strip("_")
+    screenshot_dir = Path(item.config.rootpath) / "reports" / "screenshots"
+    screenshot_path = screenshot_dir / f"{worker_id}-{test_name}-{uuid4().hex}.png"
+
+    try:
+        if driver.save_screenshot(str(screenshot_path)):
+            report.extras = getattr(report, "extras", []) + [
+                extras.image(
+                    driver.get_screenshot_as_base64(),
+                    name=f"Screenshot ({worker_id})",
+                    mime_type="image/png",
+                )
+            ]
+    except Exception as error:
+        report.sections.append(("Screenshot capture", str(error)))
 
 TEST_FILE_ORDER = {
     "test_first_run.py": 0,

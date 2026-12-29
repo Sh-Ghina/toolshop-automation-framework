@@ -1,16 +1,7 @@
-from selenium import webdriver
+import pytest
 
-
-def test_open_toolshop():
-
-    driver = webdriver.Chrome()
-
-    try:
-        driver.get(
-            "https://practicesoftwaretesting.com"
-        )
-
-        assert "practicesoftwaretesting.com" in driver.current_url
-
-    finally:
-        driver.quit()
+@pytest.mark.smoke
+@pytest.mark.p1
+def test_open_toolshop(driver):
+    driver.get("https://practicesoftwaretesting.com")
+    assert "practicesoftwaretesting.com" in driver.current_url

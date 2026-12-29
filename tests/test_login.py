@@ -18,19 +18,18 @@ import pytest
 #     assert login_page.is_error_message_visible()
 #     assert login_page.get_error_message().strip() != ""
 
-@pytest.mark.smoke
+@pytest.mark.regression
 @pytest.mark.p1
 def test_login_with_valid_credentials(login_page, test_data):
     user = test_data["valid_user"]
 
     login_page.login(user["email"], user["password"])
 
-    print("\nCurrent URL:", login_page.driver.current_url)
-
-    if login_page.is_error_message_visible():
-        print("Login error:", login_page.get_error_message())
-    else:
-        print("No login error message appeared.")
+    assert not login_page.is_error_message_visible(), (
+        "Valid login credentials were rejected: "
+        f"{login_page.get_error_message()}"
+    )
+    assert "login" not in login_page.driver.current_url.lower()
 
 @pytest.mark.regression
 @pytest.mark.p2

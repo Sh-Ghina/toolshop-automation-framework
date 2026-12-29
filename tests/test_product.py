@@ -34,7 +34,8 @@ def test_products_can_be_sorted_by_price(home_page):
 
 
 @pytest.mark.regression
-@pytest.mark.p2
+@pytest.mark.smoke
+@pytest.mark.p1
 def test_search_for_existing_product(home_page):
     keyword = "pliers"
 

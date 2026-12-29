@@ -4,6 +4,7 @@ import pytest
 
 @pytest.mark.regression
 @pytest.mark.p1
+@pytest.mark.smoke
 def test_product_details_are_displayed(product_details_page):
     assert product_details_page.is_product_name_displayed()
 

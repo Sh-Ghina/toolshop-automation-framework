@@ -3,6 +3,7 @@ import pytest
 
 @pytest.mark.regression
 @pytest.mark.p1
+@pytest.mark.smoke
 def test_product_is_added_to_cart(cart_page):
     assert cart_page.get_items_count() > 0
 
