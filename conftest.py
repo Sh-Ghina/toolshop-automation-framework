@@ -8,8 +8,32 @@ from core.driver_factory import DriverFactory
 from pages.login_page import LoginPage
 from pages.home_page import HomePage
 from pages.product_details_page import ProductDetailsPage
+from pages.cart_page import CartPage
 
 BASE_URL = "https://practicesoftwaretesting.com"
+
+TEST_FILE_ORDER = {
+    "test_first_run.py": 0,
+    "test_login.py": 1,
+    "test_product.py": 2,
+    "test_product_details.py": 3,
+    "test_cart.py": 4,
+    "test_checkout.py": 5,
+}
+
+
+def pytest_collection_modifyitems(items):
+    """Keep the browser suite in its intended end-to-end sequence."""
+    items[:] = [
+        item
+        for _, item in sorted(
+            enumerate(items),
+            key=lambda indexed_item: (
+                TEST_FILE_ORDER.get(indexed_item[1].path.name, len(TEST_FILE_ORDER)),
+                indexed_item[0],
+            ),
+        )
+    ]
 
 
 @pytest.fixture(scope="session")
@@ -33,6 +57,7 @@ def driver():
 def login_page(driver):
     page = LoginPage(driver)
     page.open(f"{BASE_URL}/auth/login")
+    page.wait_for_visibility(page.EMAIL_INPUT)
 
     return page
 
@@ -60,3 +85,12 @@ def product_details_page(driver, home_page):
     home_page.open_first_product()
 
     return ProductDetailsPage(driver)
+
+@pytest.fixture
+def cart_page(product_details_page):
+    product_details_page.add_to_cart()
+
+    page = CartPage(product_details_page.driver)
+    page.open_cart()
+
+    return page

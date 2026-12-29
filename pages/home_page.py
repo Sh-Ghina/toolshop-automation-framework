@@ -17,8 +17,10 @@ class HomePage(BasePage):
     PRODUCT_PRICES = (By.CSS_SELECTOR, "[data-test='product-price']")
 
     SORT_DROPDOWN = (By.CSS_SELECTOR, "[data-test='sort']")
+
     def open_home(self):
         self.open("https://practicesoftwaretesting.com")
+        self.wait.until(lambda driver: driver.find_elements(*self.PRODUCT_NAMES))
 
     def search_product(self, keyword):
         search_field = self.wait.until(
@@ -120,16 +122,17 @@ class HomePage(BasePage):
         )
 
     def is_product_grid_displayed(self):
-        return self.wait.until(
-            lambda driver: self.is_visible(self.PRODUCT_GRID)
-        )
+        self.wait_for_visibility(self.PRODUCT_GRID)
+        return True
 
     def get_products_count(self):
         return len(self.get_product_names())
     
     def open_first_product(self):
+        self.logger.info("Opening the first product")
+
         self.wait.until(
-            lambda driver: len(self.find_elements(self.PRODUCT_NAMES)) > 0
+            lambda driver: driver.find_elements(*self.PRODUCT_NAMES)
         )
 
         self.click(self.PRODUCT_NAMES)

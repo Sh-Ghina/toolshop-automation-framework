@@ -11,5 +11,15 @@
     "unknown_user": {
         "email": "unknown@example.com",
         "password": "welcome01"
-    }
+    },
+    "checkout_address": {
+    "first_name": "Test",
+    "last_name": "User",
+    "street": "Test Street 10",
+    "postal_code": "12345",
+    "city": "Test City",
+    "state": "Test State",
+    "country": "Netherlands",
+    "phone": "0612345678"
+}
 }

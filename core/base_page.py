@@ -11,7 +11,7 @@ class BasePage:
     Contains reusable browser interaction methods.
     """
 
-    def __init__(self, driver, timeout=10):
+    def __init__(self, driver, timeout=30):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
         self.logger = get_logger()
