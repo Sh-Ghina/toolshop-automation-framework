@@ -2,21 +2,21 @@
 import pytest
 
 
-# @pytest.mark.parametrize(
-#     "user_key",
-#     [
-#         "invalid_password_user",
-#         "unknown_user"
-#     ]
-# )
+@pytest.mark.parametrize(
+    "user_key",
+    [
+        "invalid_password_user",
+        "unknown_user"
+    ]
+)
 
-# def test_login_with_invalid_credentials(login_page, test_data, user_key):
-#     user = test_data[user_key]
+def test_login_with_invalid_credentials(login_page, test_data, user_key):
+    user = test_data[user_key]
 
-#     login_page.login(user["email"], user["password"])
+    login_page.login(user["email"], user["password"])
 
-#     assert login_page.is_error_message_visible()
-#     assert login_page.get_error_message().strip() != ""
+    assert login_page.is_error_message_visible()
+    assert login_page.get_error_message().strip() != ""
 
 @pytest.mark.regression
 @pytest.mark.p1
